@@ -1,0 +1,64 @@
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.status-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.status-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-light-green);
+  color: var(--color-primary-green);
+  flex-shrink: 0;
+}
+
+.status-card.status-success .status-card-icon {
+  background: #DCFCE7;
+  color: #16A34A;
+}
+
+.status-card.status-warning .status-card-icon {
+  background: #FEF3C7;
+  color: #F59E0B;
+}
+
+.status-card.status-danger .status-card-icon {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+.status-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.status-card-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-secondary-gray);
+  margin-bottom: var(--spacing-xs);
+}
+
+.status-card-value {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.status-card-subtext {
+  font-size: var(--font-size-xs);
+  color: var(--color-secondary-gray);
+  margin-top: var(--spacing-xs);
+}

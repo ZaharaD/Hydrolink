@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width,initial-scale=1'>
+    <title>Mon Reservoir - Démo en ligne</title>
+    <style>
+        body{font-family:Arial;background:#0f172a;color:#fff;margin:0;padding:16px;}
+        .card{background:#1e293b;border-radius:14px;padding:16px;margin-bottom:12px;}
+        h2{color:#38bdf8;font-size:1em;margin:0 0 10px;}
+        .jauge{width:70px;height:160px;background:#0f172a;border:2px solid #38bdf8;border-radius:8px;position:relative;overflow:hidden;display:inline-block;}
+        .eau{position:absolute;bottom:0;left:0;right:0;transition:height 0.5s;}
+        .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;z-index:2;color:#fff;text-shadow:1px 1px 2px #000;}
+        .row{display:flex;align-items:center;gap:16px;}
+        .info{flex:1;}
+        .lbl{font-size:11px;color:#94a3b8;margin-bottom:2px;}
+        .val{font-size:18px;font-weight:bold;}
+        .btn{display:block;width:100%;padding:12px;border-radius:10px;border:none;font-size:14px;font-weight:bold;cursor:pointer;margin-top:8px;text-decoration:none;text-align:center;box-sizing:border-box;}
+        .blue{background:#38bdf8;color:#0f172a;}
+        .green{background:#22c55e;color:#fff;}
+        .red{background:#ef4444;color:#fff;}
+        .gray{background:#334155;color:#94a3b8;}
+        input[type=number]{background:#0f172a;border:1px solid #334155;color:#fff;border-radius:6px;padding:6px;font-size:13px;width:55px;}
+    </style>
+</head>
+<body>
+
+    <div class='card'>
+        <h2>Reservoir</h2>
+        <div class='row'>
+            <div class='jauge'>
+                <div class='eau' style='height:75%;background:#22c55e;'></div>
+                <div class='pct'>75%</div>
+            </div>
+            <div class='info'>
+                <div class='lbl'>Niveau de l'eau</div>
+                <div class='val' style='color:#22c55e;'>75% (8.5 cm)</div>
+                <div class='lbl' style='margin-top:8px;'>Pompe de remplissage</div>
+                <div class='val' style='color:#22c55e;' id="statusPompe">ARRETEE</div>
+                <button class='btn blue' onclick="simulerPompe()">Remplir maintenant</button>
+            </div>
+        </div>
+    </div>
+
+    <div class='card'>
+        <h2>Arrosage</h2>
+        <div class='lbl'>Vanne</div>
+        <div class='val' style='color:#94a3b8;' id="statusVanne">FERMEE</div>
+        <button class='btn green' id="btnVanne" onclick="simulerVanne()">Arroser maintenant</button>
+
+        <hr style='border-color:#334155;margin:12px 0;'>
+        
+        <div class='lbl'>Programme : Actif</div>
+        <form action='#' method='get' style='margin-top:8px;' onsubmit="alert('Programme enregistré !'); return false;">
+            <div style='display:flex;gap:8px;align-items:center;flex-wrap:wrap;'>
+                <span style='font-size:12px;color:#94a3b8;'>Heure</span>
+                <input type='number' name='h' min='0' max='23' value='7'>
+                <span style='font-size:12px;color:#94a3b8;'>Min</span>
+                <input type='number' name='m' min='0' max='59' value='0'>
+                <span style='font-size:12px;color:#94a3b8;'>Duree(min)</span>
+                <input type='number' name='d' min='1' max='120' value='15'>
+            </div>
+            <button type='submit' class='btn blue' style='margin-top:8px;'>Enregistrer programme</button>
+        </form>
+    </div>
+
+    <script>
+        function simulerPompe() {
+            let status = document.getElementById('statusPompe');
+            status.innerText = "EN MARCHE";
+            status.style.color = "#ef4444";
+            setTimeout(() => {
+                status.innerText = "ARRETEE";
+                status.style.color = "#22c55e";
+            }, 3000);
+        }
+
+        function simulerVanne() {
+            let status = document.getElementById('statusVanne');
+            let btn = document.getElementById('btnVanne');
+            if(status.innerText === "FERMEE") {
+                status.innerText = "OUVERTE";
+                status.style.color = "#22c55e";
+                btn.innerText = "Arrêter l'arrosage";
+                btn.className = "btn red";
+            } else {
+                status.innerText = "FERMEE";
+                status.style.color = "#94a3b8";
+                btn.innerText = "Arroser maintenant";
+                btn.className = "btn green";
+            }
+        }
+    </script>
+</body>
+</html>
